@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Capture GPS</title>
+</head>
+
+<body>
+
+<button onclick="getLocation()">Capture GPS Location</button>
+
+<p id="location"></p>
+
+<script>
+function getLocation() {
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(showPosition);
+  } else {
+    alert("Geolocation not supported");
+  }
+}
+
+function showPosition(position) {
+
+  var lat = position.coords.latitude;
+  var lon = position.coords.longitude;
+
+  var gps = lat + "," + lon;
+
+  document.getElementById("location").innerHTML = gps;
+
+  var formURL = "https://docs.google.com/forms/d/1aemllLeCVVQ1kJwrySROybrQpzxkCt94HfE5p1R5RPY/edit".replace("GPS", gps);
+
+  window.location.href = formURL;
+}
+</script>
+
+</body>
+</html>
