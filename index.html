@@ -1,12 +1,14 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Capture GPS</title>
+<title>GPS Form</title>
 </head>
-
 <body>
 
+Getting GPS location...
+
 <script>
+
 function getLocation() {
   if (navigator.geolocation) {
     navigator.geolocation.getCurrentPosition(showPosition, showError);
@@ -16,21 +18,25 @@ function getLocation() {
 }
 
 function showPosition(position) {
-  var gps = position.coords.latitude + "," + position.coords.longitude;
+
+  var gps =
+    position.coords.latitude +
+    "," +
+    position.coords.longitude;
 
   var formURL =
-  "https://docs.google.com/forms/d/1aemllLeCVVQ1kJwrySROybrQpzxkCt94HfE5p1R5RPY/edit"
+  "https://docs.google.com/forms/d/e/1FAIpQLSdsCDfHzVBsk57sScRlHZvl9U8Zbwcd1qzZwiyv-TYGvtCStw/viewform?usp=pp_url&entry.896878177=GPS"
   .replace("GPS", gps);
 
   window.location.href = formURL;
 }
 
 function showError(error) {
-  alert("GPS failed. Please allow location.");
+  alert("Please allow GPS permission");
 }
 
-// run after user interaction or delay
 setTimeout(getLocation, 1500);
+
 </script>
 
 </body>
